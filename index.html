@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Border Animation</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+           background-color: #0b0a0a;
+        }
+
+        .btn{
+            height: 70px;
+            width: 200px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .btn::after , .btn::before{
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            background-image: conic-gradient(from var(--angle),red,green,blue,magenta,red);
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            z-index: -1;
+            padding: 2px;
+            border-radius: 10px;
+            animation: spin 3s linear infinite;
+        }
+
+        .btn::before{
+            filter: blur(1rem);
+            opacity: 0.5;
+        }
+       
+        .card{
+            width: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background-color:#100f0f;
+            height: 300px;
+            position: relative;
+            border-radius: 10px;
+        }
+
+         @property --angle {
+            syntax: "<angle>";
+                initial-value: 0deg;
+                inherits: false;
+        }
+
+        .card::after, .card::before{
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            background-image: conic-gradient(from var(--angle),red,green,blue,magenta,red);
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            z-index: -1;
+            padding: 3px;
+            border-radius: 10px;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin{
+            from{
+                --angle:0deg;
+            }
+            to{
+                --angle:360deg;
+            }
+        }
+        
+        .card::before{
+            filter: blur(1rem);
+            opacity: 0.5;
+        }
+
+        @media (max-width:700px){
+            .card{
+                width: 250px;
+                height: 250px;
+            }
+            
+            body{
+                display: flex;
+                flex-direction: column;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn">Button Border Animation</button>
+
+    <div class="card">
+        <h2>Border Animation</h2>
+    </div>
+</body>
+</html>
